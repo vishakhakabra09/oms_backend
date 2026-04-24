@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:15
+    container_name: oms_postgres
+    restart: always
+
+    environment:
+      POSTGRES_DB: oms_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: 1234@Vishakha
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      # SQL files (schema + seed auto-run)
+      - ../sql:/docker-entrypoint-initdb.d
+
+      # persistent data
+      - postgres_data:/var/lib/postgresql/data
+volumes:
+  postgres_data:
