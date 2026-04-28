@@ -29,3 +29,6 @@ INSERT INTO orders (user_id, product_id, quantity, total_amount) VALUES
 (4, 5, 2, 20000),
 (5, 6, 1, 20000),
 (6, 1, 1, 50000);
+
+
+

@@ -1,48 +1,78 @@
-# API Usage
+# API Usage (Conceptual Flow)
 
 ## Flow
 
-Client → API → SQL → Database → Response
+Client → API Layer → Business Logic → Database → Response
 
 ---
 
-## Mapping
-
-POST /products  
-→ INSERT INTO products
+## Products Mapping
 
 GET /products  
-→ SELECT * FROM products
+→ Fetch all products from database
 
-POST /orders  
-→ INSERT INTO orders
+GET /products/{id}  
+→ Fetch single product by ID
 
-GET /orders  
-→ SELECT * FROM orders
+POST /products  
+→ Create new product in database
 
-PUT /orders/{id}  
-→ UPDATE orders
+PATCH /products/{id}  
+→ Update product details (partial update)
 
-DELETE /orders/{id}  
-→ DELETE FROM orders
+DELETE /products/{id}  
+→ Remove product from database
 
 ---
 
-## JOIN Example
+## Orders Mapping
 
-GET /orders/details
+GET /orders  
+→ Fetch all orders
 
-SQL:
+GET /orders/{id}  
+→ Fetch order by ID
 
-SELECT users.name, products.name, orders.quantity
-FROM orders
-JOIN users ON users.id = orders.user_id
-JOIN products ON products.id = orders.product_id;
+GET /orders?user_id=1  
+→ Fetch orders for specific user
+
+POST /orders  
+→ Create new order  
+→ System calculates total amount internally
+
+PATCH /orders/{id}  
+→ Update order (e.g., quantity)
+
+DELETE /orders/{id}  
+→ Delete order
+
+---
+
+## Detailed Order View (JOIN Concept)
+
+GET /orders/{id}/details  
+
+→ Combine data from:
+- Users (user info)
+- Products (product info)
+- Orders (quantity, total)
+
+→ Return a single structured response
+
+---
+
+## Search Example
+
+GET /products?search=phone  
+
+→ Filter products based on keyword  
+→ Supports flexible search
 
 ---
 
 ## Summary
 
-- API request → SQL query
-- SQL query → DB operation
-- Result → API response
+- API request → processed by backend logic  
+- Backend logic → interacts with database  
+- Database → returns data  
+- API → sends structured JSON response to client
